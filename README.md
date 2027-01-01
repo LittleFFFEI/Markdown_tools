@@ -1,5 +1,7 @@
 # Markdown 编辑器
 
+[下载 v1.4.2（Android 12+）](https://github.com/LittleFFFEI/Markdown_tools/releases/tag/v1.4.2)
+
 简体中文、离线运行的 Android Markdown 编辑器。支持 Android 12 及以上版本。当前版本为 **1.4.2**（versionCode 9）。
 
 ## 快速使用
