@@ -1,0 +1,26 @@
+{
+  "name": "markdown-editor-preview",
+  "version": "1.4.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit:document": "node scripts/audit-document.mjs",
+    "build": "node scripts/build.mjs",
+    "check:assets": "node scripts/build.mjs --check",
+    "bench:live": "node scripts/benchmark-live.mjs",
+    "test": "vitest run",
+    "test:report": "vitest run --reporter=default --reporter=junit --outputFile.junit=../artifacts/test-results/preview-junit.xml"
+  },
+  "dependencies": {
+    "@mdit/plugin-katex": "1.0.1",
+    "katex": "0.18.1",
+    "markdown-it": "14.3.0"
+  },
+  "overrides": {
+    "katex": "$katex"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "vitest": "4.1.10"
+  }
+}

@@ -1,0 +1,197 @@
+:root {
+  color-scheme: light;
+  --preview-font-size: 16px;
+  --background: #fcfcfa;
+  --foreground: #202724;
+  --muted: #576560;
+  --surface: #f0f4f1;
+  --border: #dce4df;
+  --accent: #116957;
+  --code: #ecf1ee;
+  --error: #ae312b;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #161a19;
+  --foreground: #e3e9e5;
+  --muted: #acbcb4;
+  --surface: #202924;
+  --border: #37443e;
+  --accent: #84d5bb;
+  --code: #25312c;
+  --error: #ffb4ab;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html:not([data-theme]), html:not([data-theme]) body { background: transparent; }
+body {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: var(--preview-font-size);
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+#preview {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
+}
+
+html[data-paged] { overflow-anchor: none; }
+.preview-page { display: flow-root; }
+.preview-page > :first-child,
+#preview > :first-child,
+blockquote > :first-child { margin-top: 0; }
+#preview > :last-child,
+blockquote > :last-child { margin-bottom: 0; }
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 1.55em 0 .55em;
+  font-weight: 680;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+h1 { font-size: 1.75em; letter-spacing: -.015em; }
+h2 { font-size: 1.35em; }
+h3 { font-size: 1.15em; }
+h4, h5, h6 { font-size: 1em; }
+h6 { color: var(--muted); }
+
+p { margin: .9em 0; }
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.75em 0;
+}
+
+blockquote {
+  margin: 1.15em 0;
+  padding: .15em 0 .15em 1em;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+ul, ol {
+  padding-inline-start: 1.5em;
+  margin: .65em 0;
+}
+li + li { margin-top: .25em; }
+li::marker { color: var(--accent); }
+li[data-task] { list-style: none; }
+.task-toggle {
+  appearance: none;
+  display: inline-grid;
+  width: 1.66em;
+  height: 1.66em;
+  padding: 0;
+  border: 0;
+  border-radius: .3em;
+  margin: 0 .1em 0 -1.76em;
+  background: transparent;
+  font: inherit;
+  vertical-align: middle;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.task-toggle::before {
+  content: "";
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  border: 1.5px solid var(--accent);
+  border-radius: .22em;
+  line-height: 1;
+}
+.task-toggle:focus-visible { outline: 2px solid var(--accent); }
+.task-toggle:active { background: var(--code); }
+li[data-task="done"] { color: var(--muted); }
+.task-toggle[aria-checked="true"]::before {
+  content: "✓";
+  color: var(--background);
+  background: var(--accent);
+}
+
+pre, code {
+  font-family: "Noto Sans Mono", "Cascadia Mono", monospace;
+  background: var(--code);
+  border-radius: 5px;
+  font-size: .91em;
+}
+
+code {
+  padding: .13em .3em;
+  color: var(--accent);
+}
+
+pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  line-height: 1.6;
+  border-radius: 9px;
+  tab-size: 4;
+}
+
+pre code { padding: 0; background: transparent; color: inherit; font-size: inherit; }
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25em 0;
+}
+
+table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: .94em;
+}
+
+th, td {
+  border-bottom: 1px solid var(--border);
+  padding: .52em .8em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th { background: var(--surface); font-weight: 600; }
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .25em 0;
+}
+
+.katex-error, .render-error { color: var(--error); }
+img, iframe, video, audio { display: none !important; }
+
+/* Keep equation numbers in flow: wide equations and tags scroll together. */
+.katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+.katex-display > .katex > .katex-html > .katex-tag {
+  position: static;
+  display: inline-block;
+  margin-left: 2em;
+}

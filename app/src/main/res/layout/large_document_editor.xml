@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.markdowneditor.ui.LargeDocumentView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:allowUndo="false"
+    android:background="@null"
+    android:breakStrategy="simple"
+    android:gravity="top|start"
+    android:hyphenationFrequency="none"
+    android:imeOptions="flagNoExtractUi|flagNoFullscreen"
+    android:importantForAutofill="noExcludeDescendants"
+    android:inputType="textMultiLine|textNoSuggestions"
+    android:padding="0dp"
+    android:saveEnabled="false"
+    android:scrollbars="vertical" />
